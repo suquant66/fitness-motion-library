@@ -1,4 +1,4 @@
-const CACHE='health-gallery-v10';
+const CACHE='health-gallery-v11';
 const FILES=['./','./index.html','./app.js','./styles.css','./content.json','./manifest.webmanifest','./icon.svg','./assets/smith-split-squat.png','./assets/rounded-shoulders.png','./assets/lat-pulldown.png','./assets/coregasm.png','./assets/shrink-belly-core-v2.png','./assets/morning-dynamic-stretch-v1.png','./assets/common-muscles-map-v1.png','./assets/gentle-neck-stretch-v2.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('health-gallery-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
